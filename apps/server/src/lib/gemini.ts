@@ -12,6 +12,13 @@ const MODEL = "gemini-2.5-flash";
 
 const client = () => new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 
+const responseText = (text: string | undefined): string => {
+  if (!text || !text.trim()) {
+    throw new Error("Gemini returned an empty response (possibly content-filtered)");
+  }
+  return text;
+};
+
 const withRetries = async <T>(fn: () => Promise<T>, tries = 3): Promise<T> => {
   let lastError: unknown;
   for (let i = 0; i < tries; i += 1) {
@@ -47,7 +54,7 @@ export const parseResume: ParseResume = (pdf) =>
       ],
       config: { responseMimeType: "application/json" },
     });
-    return resumeMetadataSchema.parse(JSON.parse(res.text ?? ""));
+    return resumeMetadataSchema.parse(JSON.parse(responseText(res.text)));
   });
 
 export const formatTranscript = (
@@ -72,5 +79,5 @@ export const evaluateTranscript: EvaluateTranscript = (transcript) =>
       contents: [{ role: "user", parts: [{ text: `${EVAL_PROMPT}\n\nTRANSCRIPT:\n${transcript}` }] }],
       config: { responseMimeType: "application/json" },
     });
-    return evaluationSchema.parse(JSON.parse(res.text ?? ""));
+    return evaluationSchema.parse(JSON.parse(responseText(res.text)));
   });
