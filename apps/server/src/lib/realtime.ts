@@ -56,7 +56,7 @@ export type OpenSideband = (callId: string, interviewId: string) => void;
 
 export const openSideband: OpenSideband = (callId, interviewId) => {
   closeSideband(interviewId);
-  const ws = new WebSocket(`wss://api.openai.com/v1/realtime?call_id=${callId}`, {
+  const ws = new WebSocket(`wss://api.openai.com/v1/realtime?call_id=${encodeURIComponent(callId)}`, {
     headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
   });
 
