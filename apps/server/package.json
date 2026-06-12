@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun run --watch src/index.ts",
-    "test": "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/aiinterview_test bun test",
+    "dev": "bun --env-file=../../.env run --watch src/index.ts",
+    "test": "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/aiinterview_test PRISMA_QUERY_ENGINE_LIBRARY=../../node_modules/.bun/@prisma+client@5.22.0+f01948e2630c7aba/node_modules/.prisma/client/libquery_engine-debian-openssl-3.0.x.so.node bun --env-file=../../.env test test/",
     "migrate:test": "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/aiinterview_test bunx prisma migrate deploy"
   },
   "dependencies": {
