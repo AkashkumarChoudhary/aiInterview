@@ -31,7 +31,7 @@ model User {
 model Interview {
   id             String          @id @default(uuid())
   userId         String
-  user           User            @relation(fields: [userId], references: [id])
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   githubMetadata Json?
   resumeMetadata Json?
   status         InterviewStatus @default(PRE)
@@ -41,13 +41,17 @@ model Interview {
   endedAt        DateTime?
   createdAt      DateTime        @default(now())
   conversations  Conversation[]
+
+  @@index([userId])
 }
 
 model Conversation {
   id          String      @id @default(uuid())
   interviewId String
-  interview   Interview   @relation(fields: [interviewId], references: [id])
+  interview   Interview   @relation(fields: [interviewId], references: [id], onDelete: Cascade)
   message     String
   type        MessageType
   createdAt   DateTime    @default(now())
+
+  @@index([interviewId, createdAt])
 }
